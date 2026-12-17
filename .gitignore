@@ -1,0 +1,13 @@
+# 本地配置（含你自己的 API token，绝不要提交）
+config.json
+
+# 本地数据（你抓到的线索都在这里，只属于你自己）
+data.json
+data.json.tmp
+
+# 依赖与系统文件
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

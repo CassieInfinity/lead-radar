@@ -1,0 +1,1 @@
+{"description":"LeadRadar 线索雷达 — 傻瓜式评论区线索抓取工作台（自备第三方数据 API，本地运行）","engines":{"node":">=16"},"keywords":["douyin","lead-generation","guaikei","comments","线索抓取"],"license":"CC-BY-NC-4.0","main":"server.js","name":"lead-radar","scripts":{"start":"node server.js"},"type":"commonjs","version":"1.0.0"}

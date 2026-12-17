@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadRadar 线索雷达</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-name">📡 LeadRadar</div>
+      <div class="brand-sub">线索雷达 · 评论区线索抓取工作台</div>
+    </div>
+    <nav class="menu">
+      <button data-page="ov" class="on">总览</button>
+      <button data-page="fetch">🚀 抓取</button>
+      <button data-page="leads">线索库</button>
+      <button data-page="pools">池子台账</button>
+      <button data-page="batches">批次</button>
+      <button data-page="rules">判定规则</button>
+      <button data-page="settings">设置</button>
+    </nav>
+    <div class="side-note">
+      本地运行 · 数据只存本机<br>
+      采集走第三方 API，不登录你的账号<br>
+      本项目仅供交流学习，禁止商用
+    </div>
+  </aside>
+
+  <main class="content">
+    <!-- 总览 -->
+    <section id="pg-ov" class="page">
+      <h2>总览</h2>
+      <div id="ov-stats" class="stat-grid"></div>
+      <div id="ov-funnel" class="card"></div>
+      <div id="ov-example" class="card warn" style="display:none">
+        当前库里有<b>虚构示例数据</b>（带「示例」标记），是为了让你先看懂界面。
+        <button class="btn small" id="btn-clear-examples">一键清除示例数据</button>
+      </div>
+      <div class="card">
+        <h3>三步上手</h3>
+        <ol class="steps">
+          <li>去<b>「设置」</b>页填入你自己的数据 API token（没有的话，设置页有购买/获取指南）。</li>
+          <li>去<b>「抓取」</b>页点一个功能卡片：搜作品找帖子 → 拉评论 → 点「筛线索」自动打分。</li>
+          <li>把筛出的线索一键存进<b>「线索库」</b>，之后按状态跟进触达。</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 抓取 -->
+    <section id="pg-fetch" class="page" style="display:none">
+      <h2>抓取线索</h2>
+      <div id="fetch-notoken" class="card warn" style="display:none">
+        你还没有配置数据 API token，抓取功能暂时用不了。<br>
+        <button class="btn" onclick="showPage('settings')">去设置页填 token（有获取指南）</button>
+      </div>
+      <div id="provider-tabs" class="tabs"></div>
+      <div id="action-cards" class="action-cards"></div>
+      <div id="fetch-form" class="card"></div>
+      <div id="job-area"></div>
+    </section>
+
+    <!-- 线索库 -->
+    <section id="pg-leads" class="page" style="display:none">
+      <h2>线索库 <span id="lead-count" class="muted"></span></h2>
+      <div class="filters card">
+        <input type="text" id="q" placeholder="搜索昵称 / 评论 / 行业 / 判定理由…">
+        <select id="f-tier"><option value="">全部档位</option><option>高</option><option>中</option><option>低</option><option>观察</option></select>
+        <select id="f-status"><option value="">全部状态</option></select>
+        <select id="f-fresh"><option value="">全部保鲜期</option><option value="week">近一周内</option><option value="older">一周以前</option></select>
+      </div>
+      <div id="lead-list"></div>
+    </section>
+
+    <!-- 池子台账 -->
+    <section id="pg-pools" class="page" style="display:none">
+      <h2>池子台账</h2>
+      <div class="card">
+        <h3>新增池子（高产作者账号）</h3>
+        <div class="form-row">
+          <input type="text" id="pool-nick" placeholder="作者昵称，如：某某教商家拍视频">
+          <select id="pool-type">
+            <option>编导教商家</option><option>商家本人</option><option>服务商展示</option><option>讲师</option><option>其他</option>
+          </select>
+          <button class="btn" id="btn-add-pool">入册</button>
+        </div>
+        <p class="muted">池子 = 持续产出目标评论的作者账号。好池子升白名单反复巡检，连续两批零产出就淘汰（方法见「判定规则」页）。在抓取页用「搜索用户」找到的账号可以一键入池。</p>
+      </div>
+      <div id="pool-list"></div>
+    </section>
+
+    <!-- 批次 -->
+    <section id="pg-batches" class="page" style="display:none">
+      <h2>采集批次</h2>
+      <div id="batch-list"></div>
+    </section>
+
+    <!-- 规则 -->
+    <section id="pg-rules" class="page" style="display:none">
+      <h2>判定规则（内置规则引擎）</h2>
+      <div id="rules-body"></div>
+    </section>
+
+    <!-- 设置 -->
+    <section id="pg-settings" class="page" style="display:none">
+      <h2>设置</h2>
+      <div class="card">
+        <h3>抖音数据源 · Guaikei API token</h3>
+        <p>本工具自己不存任何数据服务，你需要自备一个 <a href="https://www.guaikei.com" target="_blank" rel="noopener">guaikei.com</a> 的 API token，按量付费（约 0.01 元/条返回数据，以服务商价格为准）。</p>
+        <ol class="steps">
+          <li>打开 <a href="https://www.guaikei.com" target="_blank" rel="noopener">www.guaikei.com</a>，注册并登录账号。</li>
+          <li>按网站指引充值少量金额（先充 10–20 元试用即可）。</li>
+          <li>在网站的「API / 密钥 / token」相关页面找到你的 token，复制出来。</li>
+          <li>粘贴到下面输入框，点「保存」，再点「测试连通性」确认可用。</li>
+        </ol>
+        <div class="form-row">
+          <input type="password" id="cfg-token" placeholder="把你的 guaikei token 粘贴到这里" autocomplete="off">
+          <button class="btn" id="btn-save-token">保存</button>
+          <button class="btn ghost" id="btn-test-token">测试连通性</button>
+        </div>
+        <p id="cfg-status" class="muted"></p>
+        <p class="muted">token 只保存在你本机的 <code>config.json</code> 里（该文件已被 .gitignore 排除，不会被提交到任何仓库），界面上只显示掩码。请勿把 token 发给任何人。</p>
+      </div>
+      <div class="card">
+        <h3>其他平台</h3>
+        <p>小红书：<b>接口位已预留，数据源尚未接入</b>，当前版本不能抓取小红书。欢迎按 <code>lib/providers/</code> 的 provider 契约贡献接入（见 CONTRIBUTING.md）。</p>
+      </div>
+      <div class="card">
+        <h3>本地数据说明</h3>
+        <p>线索、池子、批次全部存放在本机项目目录的 <code>data.json</code>；备份 = 复制这个文件。删除它并重启会恢复到虚构示例数据。服务只监听 127.0.0.1（本机），不对局域网和公网开放。</p>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
